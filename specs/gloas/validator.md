@@ -268,13 +268,7 @@ def validate_bid(
 by `bid.parent_block_hash`.
 
 `parent_execution_requests` are the execution requests of the parent execution
-payload, which the proposer includes in the block as `parent_execution_requests`
-when the bid extends that payload. `process_parent_execution_payload` applies
-them before `process_execution_payload_bid`, so a builder exit request for the
-bid's builder makes the builder inactive by the time the bid is processed, and
-the block would be invalid. The gossip validation of `execution_payload_bid` in
-the consensus specs ignores such bids for the same reason. Unlike there, the
-proposer knows the parent the block builds on, so the bid is discarded.
+payload identified by `bid.parent_block_hash`.
 
 The validator's locally configured `max_execution_payment`, the same value it
 submits via [`submitBuilderPreferences`][submit-builder-preferences-api] when it
