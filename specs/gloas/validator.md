@@ -234,8 +234,10 @@ are also defined in the consensus specs.
 def validate_bid(
     store: Store,
     state: BeaconState,
+    parent_hash: Hash32,
     proposer_preferences: Dict[Tuple[Slot, Root], ProposerPreferences],
     parent_gas_limit: uint64,
+    parent_execution_requests: ExecutionRequests,
     signed_bid: SignedExecutionPayloadBid,
 ) -> bool:
     bid = signed_bid.message
@@ -253,13 +255,16 @@ def validate_bid(
     assert (bid.slot, dependent_root) in proposer_preferences
     preferences = proposer_preferences[(bid.slot, dependent_root)]
     assert bid.fee_recipient == preferences.fee_recipient
-    # Bid can choose to extend on FULL or EMPTY.
-    assert (
-        bid.parent_block_hash == state.latest_execution_payload_bid.block_hash
-        or bid.parent_block_hash == state.latest_block_hash
-    )
+    # The bid builds on the FULL or EMPTY parent the proposer requested
+    assert bid.parent_block_hash == parent_hash
     assert bid.block_hash != bid.parent_block_hash
     assert bid.parent_block_root == hash_tree_root(state.latest_block_header)
+    # The parent's execution requests must not exit the builder
+    if bid.parent_block_hash == state.latest_execution_payload_bid.block_hash:
+        builder = state.builders[bid.builder_index]
+        for request in parent_execution_requests.builder_exits:
+            if request.pubkey == builder.pubkey:
+                assert request.source_address != builder.execution_address
     assert bid.prev_randao == get_randao_mix(state, get_current_epoch(state))
     assert is_gas_limit_target_compatible(
         parent_gas_limit, bid.gas_limit, preferences.target_gas_limit
@@ -271,12 +276,20 @@ def validate_bid(
     return verify_execution_payload_bid_signature(state, signed_bid)
 ```
 
+`state` is the post-state of the `parent_root` requested via
+[`getExecutionPayloadBid`][get-execution-payload-bid-api], advanced to
+`bid.slot`, and `parent_hash` is the requested `parent_hash`, chosen as
+described in the [Gloas validator specs][gloas-validator-specs].
+
 `proposer_preferences` holds the [`ProposerPreferences`][proposer-preferences]
 received on the [`proposer_preferences`][proposer-preferences-topic] topic,
 keyed by `(proposal_slot, dependent_root)`.
 
 `parent_gas_limit` is the gas limit of the parent execution payload identified
 by `bid.parent_block_hash`.
+
+`parent_execution_requests` are the execution requests of the parent execution
+payload identified by `bid.parent_block_hash`.
 
 The validator's locally configured `max_execution_payment`, the same value it
 submits via [`submitBuilderPreferences`][submit-builder-preferences-api] when it
