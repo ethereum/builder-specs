@@ -262,6 +262,11 @@ def validate_bid(
     return verify_execution_payload_bid_signature(state, signed_bid)
 ```
 
+`state` is the post-state of the `parent_root` requested via
+[`getExecutionPayloadBid`][get-execution-payload-bid-api], advanced to
+`bid.slot`, and `parent_hash` is the requested `parent_hash`, chosen as
+described in the [Gloas validator specs][gloas-validator-specs].
+
 `parent_gas_limit` is the gas limit of the parent execution payload identified
 by `bid.parent_block_hash`.
 
