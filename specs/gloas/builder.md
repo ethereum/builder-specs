@@ -43,17 +43,20 @@ This is because with ePBS, the beacon block and execution payload are decoupled.
 The `parent_hash` could be associated with a different beacon block as that of
 `parent_root`.
 
-We update `is_eligible_for_bid` below. *Note*: `hash_tree_root` and
-`get_beacon_proposer_index` are defined in the
-[Gloas consensus specs][gloas-consensus-specs].
+We update `is_eligible_for_bid` below. *Note*: `hash_tree_root`,
+`get_beacon_proposer_index`, `compute_epoch_at_slot`, and
+[`get_shuffling_dependent_root`][get-shuffling-dependent-root] are defined in
+the [Gloas consensus specs][gloas-consensus-specs].
 
 ```python
 def is_eligible_for_bid(
+    # [New in Gloas]
+    store: Store,
     state: BeaconState,
     # [Removed in Gloas]
     # registrations: Dict[BLSPubkey, ValidatorRegistrationV1]
     # [New in Gloas]
-    proposer_preferences: Dict[ValidatorIndex, ProposerPreferences],
+    proposer_preferences: Dict[Tuple[Slot, Root], ProposerPreferences],
     slot: Slot,
     parent_hash: Hash32,
     # [New in Gloas]
@@ -74,7 +77,10 @@ def is_eligible_for_bid(
 
     # Verify that proposer preferences have been received via the gossip topic
     # [New in Gloas:EIP7732]
-    assert validator_index in proposer_preferences.keys()
+    dependent_root = get_shuffling_dependent_root(
+        store, parent_root, compute_epoch_at_slot(slot)
+    )
+    assert (slot, dependent_root) in proposer_preferences
 
     # Verify parent hash. The proposer could build on the FULL parent block or on the EMPTY parent block based on
     # their view of the chain.
@@ -265,6 +271,7 @@ documented in the [Gloas consensus specs][gloas-builder-specs].
 [constructing-builder-request-auth]: ./validator.md#constructing-the-builderrequestauth
 [default-auth-data]: ./validator.md#default-auth-data
 [get-execution-payload-bid-api]: ./../../apis/builder/execution_payload_bid.yaml
+[get-shuffling-dependent-root]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/fork-choice.md#modified-get_shuffling_dependent_root
 [gloas-builder-specs]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/builder.md
 [gloas-consensus-specs]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas
 [proposer-preferences]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/p2p-interface.md#new-proposerpreferences
