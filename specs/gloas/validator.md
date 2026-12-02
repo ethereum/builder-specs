@@ -231,6 +231,7 @@ are also defined in the consensus specs.
 ```python
 def validate_bid(
     state: BeaconState,
+    parent_hash: Hash32,
     proposer_preferences: ProposerPreferences,
     parent_gas_limit: uint64,
     parent_execution_requests: ExecutionRequests,
@@ -247,11 +248,8 @@ def validate_bid(
     )
     assert bid.slot == state.slot
     assert bid.fee_recipient == fee_recipient
-    # Bid can choose to extend on FULL or EMPTY.
-    assert (
-        bid.parent_block_hash == state.latest_execution_payload_bid.block_hash
-        or bid.parent_block_hash == state.latest_block_hash
-    )
+    # The bid builds on the FULL or EMPTY parent the proposer requested
+    assert bid.parent_block_hash == parent_hash
     assert bid.block_hash != bid.parent_block_hash
     assert bid.parent_block_root == hash_tree_root(state.latest_block_header)
     # The parent's execution requests must not exit the builder
@@ -270,6 +268,11 @@ def validate_bid(
 
     return verify_execution_payload_bid_signature(state, signed_bid)
 ```
+
+`state` is the post-state of the `parent_root` requested via
+[`getExecutionPayloadBid`][get-execution-payload-bid-api], advanced to
+`bid.slot`, and `parent_hash` is the requested `parent_hash`, chosen as
+described in the [Gloas validator specs][gloas-validator-specs].
 
 `parent_gas_limit` is the gas limit of the parent execution payload identified
 by `bid.parent_block_hash`.
