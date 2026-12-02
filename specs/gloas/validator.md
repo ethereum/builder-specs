@@ -88,8 +88,8 @@ the bid request arrives.
 
 The validator constructs a `BuilderPreferences` with:
 
-- `max_execution_payment`: The maximum execution layer payment counted when
-  this builder's bid is valued. See
+- `max_execution_payment`: The maximum execution layer payment counted when this
+  builder's bid is valued. See
   [`max_execution_payment`](#max_execution_payment).
 
 The validator then constructs a `BuilderPreferencesRequest` with the
@@ -270,8 +270,7 @@ def validate_bid(
         parent_gas_limit, bid.gas_limit, preferences.target_gas_limit
     )
 
-    if bid.value > 0:
-        assert can_builder_cover_bid(state, bid.builder_index, bid.value)
+    assert can_builder_cover_bid(state, bid.builder_index, bid.value)
 
     assert verify_execution_payload_bid_signature(state, signed_bid)
 ```
