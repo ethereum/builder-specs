@@ -218,7 +218,9 @@ When the proposer receives a
 can validate the bid using `validate_bid`. It can discard the bid if the
 conditions are not satisfied.
 
-*Note*: `hash_tree_root`, `get_randao_mix`, `get_current_epoch`, and
+*Note*: `hash_tree_root`, `get_randao_mix`, `get_current_epoch`,
+`compute_epoch_at_slot`,
+[`get_shuffling_dependent_root`][get-shuffling-dependent-root], and
 [`PAYLOAD_BUILDER_VERSION`][payload-builder-version] are defined in the
 [Gloas consensus specs][gloas-consensus-specs], and
 [`get_blob_parameters`][get-blob-parameters] in the Fulu consensus specs. The
@@ -230,13 +232,13 @@ are also defined in the consensus specs.
 
 ```python
 def validate_bid(
+    store: Store,
     state: BeaconState,
     parent_hash: Hash32,
-    proposer_preferences: ProposerPreferences,
+    proposer_preferences: Dict[Tuple[Slot, Root], ProposerPreferences],
     parent_gas_limit: uint64,
     parent_execution_requests: ExecutionRequests,
     signed_bid: SignedExecutionPayloadBid,
-    fee_recipient: ExecutionAddress,
 ) -> bool:
     bid = signed_bid.message
 
@@ -247,7 +249,12 @@ def validate_bid(
         <= get_blob_parameters(get_current_epoch(state)).max_blobs_per_block
     )
     assert bid.slot == state.slot
-    assert bid.fee_recipient == fee_recipient
+    dependent_root = get_shuffling_dependent_root(
+        store, bid.parent_block_root, compute_epoch_at_slot(bid.slot)
+    )
+    assert (bid.slot, dependent_root) in proposer_preferences
+    preferences = proposer_preferences[(bid.slot, dependent_root)]
+    assert bid.fee_recipient == preferences.fee_recipient
     # The bid builds on the FULL or EMPTY parent the proposer requested
     assert bid.parent_block_hash == parent_hash
     assert bid.block_hash != bid.parent_block_hash
@@ -260,7 +267,7 @@ def validate_bid(
                 assert request.source_address != builder.execution_address
     assert bid.prev_randao == get_randao_mix(state, get_current_epoch(state))
     assert is_gas_limit_target_compatible(
-        parent_gas_limit, bid.gas_limit, proposer_preferences.target_gas_limit
+        parent_gas_limit, bid.gas_limit, preferences.target_gas_limit
     )
 
     if bid.value > 0:
@@ -273,6 +280,11 @@ def validate_bid(
 [`getExecutionPayloadBid`][get-execution-payload-bid-api], advanced to
 `bid.slot`, and `parent_hash` is the requested `parent_hash`, chosen as
 described in the [Gloas validator specs][gloas-validator-specs].
+
+`proposer_preferences` holds the [`ProposerPreferences`][proposer-preferences]
+known to the beacon node, keyed by `(proposal_slot, dependent_root)`, whether
+submitted by its validator client or seen on the
+[`proposer_preferences`][proposer-preferences-topic] topic.
 
 `parent_gas_limit` is the gas limit of the parent execution payload identified
 by `bid.parent_block_hash`.
@@ -289,8 +301,8 @@ preferences were submitted.
 Note that the fee recipient specified in `bid.fee_recipient` does not
 necessarily correspond to the fee recipient of the execution payload. Even if a
 builder pays the validator via execution layer payments, we require that the
-bid's fee recipient matches the validators expected fee recipient and not the
-builder's fee recipient.
+bid's fee recipient matches the fee recipient in the proposer's preferences and
+not the builder's fee recipient.
 
 ## Block proposal
 
@@ -321,6 +333,7 @@ block on top of a beacon `state` must take the following actions:
 [can-builder-cover-bid]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/beacon-chain.md#new-can_builder_cover_bid
 [get-blob-parameters]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/fulu/beacon-chain.md#new-get_blob_parameters
 [get-execution-payload-bid-api]: ./../../apis/builder/execution_payload_bid.yaml
+[get-shuffling-dependent-root]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/fork-choice.md#modified-get_shuffling_dependent_root
 [gloas-consensus-specs]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas
 [gloas-validator-specs]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/validator.md#block-and-sidecar-proposal
 [is-active-builder]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/beacon-chain.md#new-is_active_builder
