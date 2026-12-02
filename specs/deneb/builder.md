@@ -143,9 +143,12 @@ def verify_bid_value(
 ```
 
 `verify_bid_value` should execute completely, noting that assertion failures are
-errors. The `execution_payload`, `fee_recipient`, and `bid_value` are all
-provided by the builder in their payload submission. The `balance_difference` is
-computed by the relay during simulation of the `execution_payload` where
+errors. The `execution_payload` and `bid_value` are provided by the builder in
+their payload submission. The `fee_recipient` is the `fee_recipient` of the
+proposer's `ValidatorRegistrationV1`, not `execution_payload.fee_recipient`,
+which may be the builder's own address when it pays the proposer with a
+transaction. The `balance_difference` is computed by the relay during simulation
+of the `execution_payload` where
 `balance_difference = post_state_balance - pre_state_balance`.
 `pre_state_balance` is the ether amount at the `fee_recipient`’s address in the
 execution state before applying the `execution_payload` and the
