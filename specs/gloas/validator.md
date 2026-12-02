@@ -239,7 +239,7 @@ def validate_bid(
     parent_gas_limit: uint64,
     parent_execution_requests: ExecutionRequests,
     signed_bid: SignedExecutionPayloadBid,
-) -> bool:
+):
     bid = signed_bid.message
 
     assert is_active_builder(state, bid.builder_index)
@@ -273,7 +273,7 @@ def validate_bid(
     if bid.value > 0:
         assert can_builder_cover_bid(state, bid.builder_index, bid.value)
 
-    return verify_execution_payload_bid_signature(state, signed_bid)
+    assert verify_execution_payload_bid_signature(state, signed_bid)
 ```
 
 `state` is the post-state of the `parent_root` requested via
