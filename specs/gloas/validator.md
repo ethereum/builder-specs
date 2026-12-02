@@ -231,6 +231,7 @@ are also defined in the consensus specs.
 ```python
 def validate_bid(
     state: BeaconState,
+    parent_hash: Hash32,
     proposer_preferences: ProposerPreferences,
     parent_gas_limit: uint64,
     signed_bid: SignedExecutionPayloadBid,
@@ -246,11 +247,8 @@ def validate_bid(
     )
     assert bid.slot == state.slot
     assert bid.fee_recipient == fee_recipient
-    # Bid can choose to extend on FULL or EMPTY.
-    assert (
-        bid.parent_block_hash == state.latest_execution_payload_bid.block_hash
-        or bid.parent_block_hash == state.latest_block_hash
-    )
+    # The bid builds on the FULL or EMPTY parent the proposer requested
+    assert bid.parent_block_hash == parent_hash
     assert bid.block_hash != bid.parent_block_hash
     assert bid.parent_block_root == hash_tree_root(state.latest_block_header)
     assert bid.prev_randao == get_randao_mix(state, get_current_epoch(state))
