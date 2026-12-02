@@ -75,7 +75,7 @@ def is_eligible_for_bid(
         state.validators[validator_index], get_current_epoch(state)
     )
 
-    # Verify that proposer preferences have been received via the gossip topic
+    # Verify that the proposer preferences for this slot and dependent root are known
     # [New in Gloas:EIP7732]
     dependent_root = get_shuffling_dependent_root(
         store, parent_root, compute_epoch_at_slot(slot)

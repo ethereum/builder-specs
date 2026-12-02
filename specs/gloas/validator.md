@@ -282,8 +282,9 @@ def validate_bid(
 described in the [Gloas validator specs][gloas-validator-specs].
 
 `proposer_preferences` holds the [`ProposerPreferences`][proposer-preferences]
-received on the [`proposer_preferences`][proposer-preferences-topic] topic,
-keyed by `(proposal_slot, dependent_root)`.
+known to the beacon node, keyed by `(proposal_slot, dependent_root)`, whether
+submitted by its validator client or seen on the
+[`proposer_preferences`][proposer-preferences-topic] topic.
 
 `parent_gas_limit` is the gas limit of the parent execution payload identified
 by `bid.parent_block_hash`.
