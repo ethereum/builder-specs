@@ -233,6 +233,7 @@ def validate_bid(
     state: BeaconState,
     proposer_preferences: ProposerPreferences,
     parent_gas_limit: uint64,
+    parent_execution_requests: ExecutionRequests,
     signed_bid: SignedExecutionPayloadBid,
     fee_recipient: ExecutionAddress,
 ) -> bool:
@@ -253,6 +254,12 @@ def validate_bid(
     )
     assert bid.block_hash != bid.parent_block_hash
     assert bid.parent_block_root == hash_tree_root(state.latest_block_header)
+    # The parent's execution requests must not exit the builder
+    if bid.parent_block_hash == state.latest_execution_payload_bid.block_hash:
+        builder = state.builders[bid.builder_index]
+        for request in parent_execution_requests.builder_exits:
+            if request.pubkey == builder.pubkey:
+                assert request.source_address != builder.execution_address
     assert bid.prev_randao == get_randao_mix(state, get_current_epoch(state))
     assert is_gas_limit_target_compatible(
         parent_gas_limit, bid.gas_limit, proposer_preferences.target_gas_limit
@@ -266,6 +273,9 @@ def validate_bid(
 
 `parent_gas_limit` is the gas limit of the parent execution payload identified
 by `bid.parent_block_hash`.
+
+`parent_execution_requests` are the execution requests of the parent execution
+payload identified by `bid.parent_block_hash`.
 
 The validator's locally configured `max_execution_payment`, the same value it
 submits via [`submitBuilderPreferences`][submit-builder-preferences-api] when it
