@@ -218,9 +218,11 @@ When the proposer receives a
 can validate the bid using `validate_bid`. It can discard the bid if the
 conditions are not satisfied.
 
-*Note*: `hash_tree_root`, `get_randao_mix`, and `get_current_epoch` are defined
-in the [Gloas consensus specs][gloas-consensus-specs]. The predicates
-[`is_active_builder`][is-active-builder],
+*Note*: `hash_tree_root`, `get_randao_mix`, `get_current_epoch`, and
+[`PAYLOAD_BUILDER_VERSION`][payload-builder-version] are defined in the
+[Gloas consensus specs][gloas-consensus-specs], and
+[`get_blob_parameters`][get-blob-parameters] in the Fulu consensus specs. The
+predicates [`is_active_builder`][is-active-builder],
 [`can_builder_cover_bid`][can-builder-cover-bid],
 [`is_gas_limit_target_compatible`][is-gas-limit-target-compatible], and
 [`verify_execution_payload_bid_signature`][verify-execution-payload-bid-signature]
@@ -237,6 +239,11 @@ def validate_bid(
     bid = signed_bid.message
 
     assert is_active_builder(state, bid.builder_index)
+    assert state.builders[bid.builder_index].version == PAYLOAD_BUILDER_VERSION
+    assert (
+        len(bid.blob_kzg_commitments)
+        <= get_blob_parameters(get_current_epoch(state)).max_blobs_per_block
+    )
     assert bid.slot == state.slot
     assert bid.fee_recipient == fee_recipient
     # Bid can choose to extend on FULL or EMPTY.
@@ -299,11 +306,13 @@ block on top of a beacon `state` must take the following actions:
    broadcasts it to the PTC committee.
 
 [can-builder-cover-bid]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/beacon-chain.md#new-can_builder_cover_bid
+[get-blob-parameters]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/fulu/beacon-chain.md#new-get_blob_parameters
 [get-execution-payload-bid-api]: ./../../apis/builder/execution_payload_bid.yaml
 [gloas-consensus-specs]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas
 [gloas-validator-specs]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/validator.md#block-and-sidecar-proposal
 [is-active-builder]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/beacon-chain.md#new-is_active_builder
 [is-gas-limit-target-compatible]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/p2p-interface.md#new-is_gas_limit_target_compatible
+[payload-builder-version]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/beacon-chain.md#builder-versions
 [proposer-preferences]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/p2p-interface.md#new-proposerpreferences
 [proposer-preferences-topic]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/p2p-interface.md#new-proposer_preferences
 [rfc-5952]: https://www.rfc-editor.org/rfc/rfc5952
