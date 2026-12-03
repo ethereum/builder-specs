@@ -142,8 +142,11 @@ beacon `state` in a given `slot` must take the following actions:
 
 Bids received from step (1) above can be validated with `process_bid` below,
 where `state` corresponds to the state for the proposal without applying the
-block (currently under construction) and `fee_recipient` corresponds to the
-validator's most recently registered fee recipient address:
+block (currently under construction). The `fee_recipient` of the bid's header
+may differ from the validator's registered fee recipient, since the builder may
+set its own address and pay the proposer with a transaction in the payload. The
+relay checks that payment with `verify_bid_value` in the
+[Deneb builder spec](../deneb/builder.md#relaying).
 
 ```python
 def verify_bid_signature(state: BeaconState, signed_bid: SignedBuilderBid) -> bool:
@@ -157,13 +160,10 @@ A `bid` is considered valid if the following function completes without raising
 any assertions:
 
 ```python
-def process_bid(
-    state: BeaconState, bid: SignedBuilderBid, fee_recipient: ExecutionAddress
-):
+def process_bid(state: BeaconState, bid: SignedBuilderBid):
     # Verify execution payload header
     header = bid.message.header
     assert header.parent_hash == state.latest_execution_payload_header.block_hash
-    assert header.fee_recipient == fee_recipient
 
     # Verify bid signature
     assert verify_bid_signature(state, bid)
