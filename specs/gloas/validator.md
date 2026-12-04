@@ -219,7 +219,7 @@ can validate the bid using `validate_bid`. It can discard the bid if the
 conditions are not satisfied.
 
 *Note*: `hash_tree_root`, `get_randao_mix`, `get_current_epoch`,
-`compute_epoch_at_slot`,
+`get_previous_epoch`, `compute_epoch_at_slot`,
 [`get_shuffling_dependent_root`][get-shuffling-dependent-root], and
 [`PAYLOAD_BUILDER_VERSION`][payload-builder-version] are defined in the
 [Gloas consensus specs][gloas-consensus-specs], and
@@ -271,7 +271,18 @@ def validate_bid(
     )
 
     if bid.value > 0:
-        assert can_builder_cover_bid(state, bid.builder_index, bid.value)
+        # Applying a FULL parent from before the previous epoch adds its payment
+        # to the builder's pending withdrawals, so the builder must also cover it
+        amount = bid.value
+        parent_bid = state.latest_execution_payload_bid
+        parent_epoch = compute_epoch_at_slot(state.latest_block_header.slot)
+        if (
+            bid.parent_block_hash == parent_bid.block_hash
+            and bid.builder_index == parent_bid.builder_index
+            and parent_epoch < get_previous_epoch(state)
+        ):
+            amount += parent_bid.value
+        assert can_builder_cover_bid(state, bid.builder_index, amount)
 
     assert verify_execution_payload_bid_signature(state, signed_bid)
 ```
