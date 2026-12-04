@@ -219,13 +219,12 @@ can validate the bid using `validate_bid`. It can discard the bid if the
 conditions are not satisfied.
 
 *Note*: `hash_tree_root`, `get_randao_mix`, `get_current_epoch`,
-`compute_epoch_at_slot`,
+`get_previous_epoch`, `compute_epoch_at_slot`,
 [`get_shuffling_dependent_root`][get-shuffling-dependent-root], and
 [`PAYLOAD_BUILDER_VERSION`][payload-builder-version] are defined in the
 [Gloas consensus specs][gloas-consensus-specs], and
 [`get_blob_parameters`][get-blob-parameters] in the Fulu consensus specs. The
-function [`apply_parent_execution_payload`][apply-parent-execution-payload] and
-the predicates [`is_active_builder`][is-active-builder],
+predicates [`is_active_builder`][is-active-builder],
 [`can_builder_cover_bid`][can-builder-cover-bid],
 [`is_gas_limit_target_compatible`][is-gas-limit-target-compatible], and
 [`verify_execution_payload_bid_signature`][verify-execution-payload-bid-signature]
@@ -242,12 +241,6 @@ def validate_bid(
     signed_bid: SignedExecutionPayloadBid,
 ):
     bid = signed_bid.message
-
-    # On a FULL parent, apply the parent payload as block processing does before
-    # the bid, which can exit the builder or add to its pending withdrawals
-    if bid.parent_block_hash == state.latest_execution_payload_bid.block_hash:
-        state = state.copy()
-        apply_parent_execution_payload(state, parent_execution_requests)
 
     assert is_active_builder(state, bid.builder_index)
     assert state.builders[bid.builder_index].version == PAYLOAD_BUILDER_VERSION
@@ -266,13 +259,30 @@ def validate_bid(
     assert bid.parent_block_hash == parent_hash
     assert bid.block_hash != bid.parent_block_hash
     assert bid.parent_block_root == hash_tree_root(state.latest_block_header)
+    # The parent's execution requests must not exit the builder
+    if bid.parent_block_hash == state.latest_execution_payload_bid.block_hash:
+        builder = state.builders[bid.builder_index]
+        for request in parent_execution_requests.builder_exits:
+            if request.pubkey == builder.pubkey:
+                assert request.source_address != builder.execution_address
     assert bid.prev_randao == get_randao_mix(state, get_current_epoch(state))
     assert is_gas_limit_target_compatible(
         parent_gas_limit, bid.gas_limit, preferences.target_gas_limit
     )
 
     if bid.value > 0:
-        assert can_builder_cover_bid(state, bid.builder_index, bid.value)
+        # Applying a FULL parent from before the previous epoch adds its payment
+        # to the builder's pending withdrawals, so the builder must also cover it
+        amount = bid.value
+        parent_bid = state.latest_execution_payload_bid
+        parent_epoch = compute_epoch_at_slot(state.latest_block_header.slot)
+        if (
+            bid.parent_block_hash == parent_bid.block_hash
+            and bid.builder_index == parent_bid.builder_index
+            and parent_epoch < get_previous_epoch(state)
+        ):
+            amount += parent_bid.value
+        assert can_builder_cover_bid(state, bid.builder_index, amount)
 
     assert verify_execution_payload_bid_signature(state, signed_bid)
 ```
@@ -331,7 +341,6 @@ block on top of a beacon `state` must take the following actions:
    [`SignedExecutionPayloadEnvelope`][signed-execution-payload-envelope] and
    broadcasts it to the PTC committee.
 
-[apply-parent-execution-payload]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/beacon-chain.md#new-apply_parent_execution_payload
 [can-builder-cover-bid]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/beacon-chain.md#new-can_builder_cover_bid
 [get-blob-parameters]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/fulu/beacon-chain.md#new-get_blob_parameters
 [get-execution-payload-bid-api]: ./../../apis/builder/execution_payload_bid.yaml
