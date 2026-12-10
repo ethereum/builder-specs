@@ -104,8 +104,8 @@ MUST verify the `auth` signature against the `proposer_pubkey` path parameter,
 returning a 401 response if it fails to verify, and MUST reject the request with
 a 400 response if `auth.message.data` does not match the value it agreed with
 the proposer. The builder MUST also reject, with a 400 response, a request whose
-`auth.message.slot` has already passed, so that a replay cannot roll preferences
-back to a stale value.
+`auth.message.slot` is before the current slot, so that a replay cannot roll
+preferences back to a stale value.
 
 A builder MUST honor the `max_execution_payment` cap in any bid it serves for a
 slot it has stored preferences for; without them it MAY serve a bid with any
