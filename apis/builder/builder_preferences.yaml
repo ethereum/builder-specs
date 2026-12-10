@@ -13,8 +13,8 @@ post:
     The builder MUST verify the BLS signature in `auth` against the
     `proposer_pubkey` path parameter, and check that `auth.message.data` matches
     the value it agreed with the proposer. `auth.message.slot` is the proposal slot the
-    preferences apply to; the builder MUST reject preferences whose slot has
-    already passed. If the signature check fails, the builder MUST return a 401
+    preferences apply to; the builder MUST reject preferences whose slot is
+    before the current slot. If the signature check fails, the builder MUST return a 401
     response. If the data or slot check fails, the builder MUST return a 400
     response. The builder SHOULD also reject, with a 400 response, preferences
     for a slot at which `state.proposer_lookahead` has a different proposer.
@@ -68,7 +68,7 @@ post:
             SlotMismatch:
               value:
                 code: 400
-                message: "Invalid SignedBuilderRequestAuth: auth.message.slot has already passed"
+                message: "Invalid SignedBuilderRequestAuth: auth.message.slot is before the current slot"
             NotProposer:
               value:
                 code: 400
