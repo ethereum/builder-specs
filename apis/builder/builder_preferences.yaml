@@ -17,7 +17,8 @@ post:
     already passed. If the signature check fails, the builder MUST return a 401
     response. If the data or slot check fails, the builder MUST return a 400
     response. The builder SHOULD also reject, with a 400 response, preferences
-    for a slot at which `state.proposer_lookahead` has a different proposer.
+    for a slot that `state.proposer_lookahead` does not cover or at which it has
+    a different proposer.
 
     Submissions for a proposer and slot the builder already stores preferences
     for are ignored and also return 202.
