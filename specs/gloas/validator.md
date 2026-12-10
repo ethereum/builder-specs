@@ -271,9 +271,9 @@ def validate_bid(
     )
 
     if bid.value > 0:
-        assert can_builder_cover_bid(state, bid.builder_index, bid.value)
         # Applying a FULL parent from before the previous epoch adds its payment
         # to the builder's pending withdrawals, so the builder must also cover it
+        amount = bid.value
         parent_bid = state.latest_execution_payload_bid
         parent_epoch = compute_epoch_at_slot(state.latest_block_header.slot)
         if (
@@ -281,8 +281,8 @@ def validate_bid(
             and bid.builder_index == parent_bid.builder_index
             and parent_epoch < get_previous_epoch(state)
         ):
-            amount = bid.value + parent_bid.value
-            assert can_builder_cover_bid(state, bid.builder_index, amount)
+            amount += parent_bid.value
+        assert can_builder_cover_bid(state, bid.builder_index, amount)
 
     assert verify_execution_payload_bid_signature(state, signed_bid)
 ```
