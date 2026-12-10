@@ -4,6 +4,8 @@
 
 - [Gloas - Honest Validator](#gloas---honest-validator)
   - [Introduction](#introduction)
+  - [Constants](#constants)
+    - [Modified Constants](#modified-constants)
   - [Containers](#containers)
     - [New Containers](#new-containers)
       - [`BuilderRequestAuth`](#builderrequestauth)
@@ -35,6 +37,14 @@ from the external builder network to put it in their `SignedBeaconBlock`. The
 external builder network broadcasts the
 [`SignedExecutionPayloadEnvelope`][signed-execution-payload-envelope]
 corresponding to the included bid to the PTC committee.
+
+## Constants
+
+### Modified Constants
+
+| Name                               | Value | Units          |
+| ---------------------------------- | ----- | -------------- |
+| `BUILDER_PROPOSAL_DELAY_TOLERANCE` | 500   | millisecond(s) |
 
 ## Containers
 
@@ -137,6 +147,9 @@ the request body to authenticate the request. The body MAY be encoded as JSON
 fork-versioned, so the `Eth-Consensus-Version` header is required. Proposer
 duties are known an epoch in advance, so the validator can sign the
 `SignedBuilderRequestAuth` ahead of time, off the proposal hot path.
+
+Honest proposers give builders a duration of `BUILDER_PROPOSAL_DELAY_TOLERANCE`
+to provide a `SignedExecutionPayloadBid`.
 
 ### Constructing the `BuilderRequestAuth`
 
