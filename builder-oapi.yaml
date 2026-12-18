@@ -1384,14 +1384,14 @@ paths:
                     example: gloas
                   data:
                     type: object
-                    description: 'The [`SignedExecutionPayloadBid`](https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.3/specs/gloas/beacon-chain.md#signedexecutionpayloadbid) object from the CL Gloas spec.'
+                    description: 'The [`SignedExecutionPayloadBid`](https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/beacon-chain.md#signedexecutionpayloadbid) object from the CL Gloas spec.'
                     required:
                       - message
                       - signature
                     properties:
                       message:
                         type: object
-                        description: 'The [`ExecutionPayloadBid`](https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.3/specs/gloas/beacon-chain.md#executionpayloadbid) object from the CL Gloas spec.'
+                        description: 'The [`ExecutionPayloadBid`](https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/beacon-chain.md#executionpayloadbid) object from the CL Gloas spec.'
                         required:
                           - parent_block_hash
                           - parent_block_root
@@ -1658,13 +1658,13 @@ paths:
           application/json:
             schema:
               type: object
-              description: 'The [`SignedBeaconBlock`](https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.3/specs/phase0/beacon-chain.md#signedbeaconblock) object envelope from the CL Gloas spec.'
+              description: 'The [`SignedBeaconBlock`](https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/phase0/beacon-chain.md#signedbeaconblock) object envelope from the CL Gloas spec.'
               required:
                 - message
                 - signature
               properties:
                 message:
-                  description: 'The [`BeaconBlock`](https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.3/specs/phase0/beacon-chain.md#beaconblock) object from the CL Gloas spec.'
+                  description: 'The [`BeaconBlock`](https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/phase0/beacon-chain.md#beaconblock) object from the CL Gloas spec.'
                   allOf:
                     - type: object
                       required:
@@ -1699,7 +1699,7 @@ paths:
                       properties:
                         body:
                           type: object
-                          description: 'The [`BeaconBlockBody`](https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.3/specs/gloas/beacon-chain.md#beaconblockbody) object from the CL Gloas spec.'
+                          description: 'The [`BeaconBlockBody`](https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/beacon-chain.md#beaconblockbody) object from the CL Gloas spec.'
                           required:
                             - randao_reveal
                             - eth1_data
@@ -1869,14 +1869,14 @@ paths:
                               maxItems: 1
                               items:
                                 type: object
-                                description: 'The [`AttesterSlashing`](https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.3/specs/electra/beacon-chain.md#attesterslashing) object from the CL spec.'
+                                description: 'The [`AttesterSlashing`](https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/electra/beacon-chain.md#attesterslashing) object from the CL spec.'
                                 required:
                                   - attestation_1
                                   - attestation_2
                                 properties:
                                   attestation_1:
                                     type: object
-                                    description: 'The [`IndexedAttestation`](https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.3/specs/gloas/beacon-chain.md#indexedattestation) object from the CL Gloas spec.'
+                                    description: 'The [`IndexedAttestation`](https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/beacon-chain.md#indexedattestation) object from the CL Gloas spec.'
                                     required:
                                       - attesting_indices
                                       - data
@@ -1949,7 +1949,7 @@ paths:
                                         description: The BLS signature of the indexed attestation.
                                   attestation_2:
                                     type: object
-                                    description: 'The [`IndexedAttestation`](https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.3/specs/gloas/beacon-chain.md#indexedattestation) object from the CL Gloas spec.'
+                                    description: 'The [`IndexedAttestation`](https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/beacon-chain.md#indexedattestation) object from the CL Gloas spec.'
                                     required:
                                       - attesting_indices
                                       - data
@@ -2025,7 +2025,7 @@ paths:
                               maxItems: 8
                               items:
                                 type: object
-                                description: 'The [`Attestation`](https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.3/specs/gloas/beacon-chain.md#attestation) object from the CL Gloas spec.'
+                                description: 'The [`Attestation`](https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/beacon-chain.md#attestation) object from the CL Gloas spec.'
                                 required:
                                   - aggregation_bits
                                   - data
@@ -2196,9 +2196,9 @@ paths:
                               properties:
                                 sync_committee_bits:
                                   description: Aggregation bits of sync
+                                  example: '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'
                                   type: string
                                   format: hex
-                                  example: '0x01'
                                   pattern: '^0x[a-fA-F0-9]{2,}$'
                                 sync_committee_signature:
                                   type: string
@@ -2246,14 +2246,14 @@ paths:
                                     example: '0x1b66ac1fb663c9bc59509846d6ec05345bd908eda73e670af888da41af171505cc411d61252fb6cb3fa0017b679f8bb2305b26a285fa2737f175668d0dff91cc1b66ac1fb663c9bc59509846d6ec05345bd908eda73e670af888da41af171505'
                             signed_execution_payload_bid:
                               type: object
-                              description: 'The [`SignedExecutionPayloadBid`](https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.3/specs/gloas/beacon-chain.md#signedexecutionpayloadbid) object from the CL Gloas spec.'
+                              description: 'The [`SignedExecutionPayloadBid`](https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/beacon-chain.md#signedexecutionpayloadbid) object from the CL Gloas spec.'
                               required:
                                 - message
                                 - signature
                               properties:
                                 message:
                                   type: object
-                                  description: 'The [`ExecutionPayloadBid`](https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.3/specs/gloas/beacon-chain.md#executionpayloadbid) object from the CL Gloas spec.'
+                                  description: 'The [`ExecutionPayloadBid`](https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/beacon-chain.md#executionpayloadbid) object from the CL Gloas spec.'
                                   required:
                                     - parent_block_hash
                                     - parent_block_root
@@ -2334,7 +2334,7 @@ paths:
                               description: Payload attestations for the parent beacon block.
                               items:
                                 type: object
-                                description: 'The [`PayloadAttestation`](https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.3/specs/gloas/beacon-chain.md#payloadattestation) object from the CL Gloas spec.'
+                                description: 'The [`PayloadAttestation`](https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/beacon-chain.md#payloadattestation) object from the CL Gloas spec.'
                                 required:
                                   - aggregation_bits
                                   - data
@@ -2344,13 +2344,13 @@ paths:
                                     description: Fixed vector of PTC_SIZE (512) bits.
                                     minLength: 130
                                     maxLength: 130
+                                    example: '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'
                                     type: string
                                     format: hex
-                                    example: '0x01'
                                     pattern: '^0x[a-fA-F0-9]{2,}$'
                                   data:
                                     type: object
-                                    description: 'The [`PayloadAttestationData`](https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.3/specs/gloas/beacon-chain.md#payloadattestationdata) object from the CL Gloas spec.'
+                                    description: 'The [`PayloadAttestationData`](https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/beacon-chain.md#payloadattestationdata) object from the CL Gloas spec.'
                                     required:
                                       - beacon_block_root
                                       - slot
@@ -2380,7 +2380,7 @@ paths:
                                     example: '0x1b66ac1fb663c9bc59509846d6ec05345bd908eda73e670af888da41af171505cc411d61252fb6cb3fa0017b679f8bb2305b26a285fa2737f175668d0dff91cc1b66ac1fb663c9bc59509846d6ec05345bd908eda73e670af888da41af171505'
                             parent_execution_requests:
                               type: object
-                              description: 'The [`ExecutionRequests`](https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.3/specs/gloas/beacon-chain.md#executionrequests) object from the CL Gloas spec.'
+                              description: 'The [`ExecutionRequests`](https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/beacon-chain.md#executionrequests) object from the CL Gloas spec.'
                               required:
                                 - deposits
                                 - withdrawals
@@ -2490,7 +2490,7 @@ paths:
                                   maxItems: 64
                                   items:
                                     type: object
-                                    description: 'The [`BuilderDepositRequest`](https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.3/specs/gloas/beacon-chain.md#builderdepositrequest) object from the CL Gloas spec.'
+                                    description: 'The [`BuilderDepositRequest`](https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/beacon-chain.md#builderdepositrequest) object from the CL Gloas spec.'
                                     required:
                                       - pubkey
                                       - withdrawal_credentials
@@ -2524,7 +2524,7 @@ paths:
                                   maxItems: 16
                                   items:
                                     type: object
-                                    description: 'The [`BuilderExitRequest`](https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.3/specs/gloas/beacon-chain.md#builderexitrequest) object from the CL Gloas spec.'
+                                    description: 'The [`BuilderExitRequest`](https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/beacon-chain.md#builderexitrequest) object from the CL Gloas spec.'
                                     required:
                                       - source_address
                                       - pubkey
@@ -3192,9 +3192,9 @@ paths:
                                       properties:
                                         sync_committee_bits:
                                           description: Aggregation bits of sync
+                                          example: '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'
                                           type: string
                                           format: hex
-                                          example: '0x01'
                                           pattern: '^0x[a-fA-F0-9]{2,}$'
                                         sync_committee_signature:
                                           type: string
@@ -3818,9 +3818,9 @@ paths:
                                       properties:
                                         sync_committee_bits:
                                           description: Aggregation bits of sync
+                                          example: '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'
                                           type: string
                                           format: hex
-                                          example: '0x01'
                                           pattern: '^0x[a-fA-F0-9]{2,}$'
                                         sync_committee_signature:
                                           type: string
@@ -4490,9 +4490,9 @@ paths:
                                       properties:
                                         sync_committee_bits:
                                           description: Aggregation bits of sync
+                                          example: '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'
                                           type: string
                                           format: hex
-                                          example: '0x01'
                                           pattern: '^0x[a-fA-F0-9]{2,}$'
                                         sync_committee_signature:
                                           type: string
@@ -5185,9 +5185,9 @@ paths:
                                       properties:
                                         sync_committee_bits:
                                           description: Aggregation bits of sync
+                                          example: '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'
                                           type: string
                                           format: hex
-                                          example: '0x01'
                                           pattern: '^0x[a-fA-F0-9]{2,}$'
                                         sync_committee_signature:
                                           type: string
@@ -7738,9 +7738,9 @@ paths:
                                       properties:
                                         sync_committee_bits:
                                           description: Aggregation bits of sync
+                                          example: '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'
                                           type: string
                                           format: hex
-                                          example: '0x01'
                                           pattern: '^0x[a-fA-F0-9]{2,}$'
                                         sync_committee_signature:
                                           type: string
@@ -8364,9 +8364,9 @@ paths:
                                       properties:
                                         sync_committee_bits:
                                           description: Aggregation bits of sync
+                                          example: '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'
                                           type: string
                                           format: hex
-                                          example: '0x01'
                                           pattern: '^0x[a-fA-F0-9]{2,}$'
                                         sync_committee_signature:
                                           type: string
@@ -9036,9 +9036,9 @@ paths:
                                       properties:
                                         sync_committee_bits:
                                           description: Aggregation bits of sync
+                                          example: '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'
                                           type: string
                                           format: hex
-                                          example: '0x01'
                                           pattern: '^0x[a-fA-F0-9]{2,}$'
                                         sync_committee_signature:
                                           type: string
@@ -9731,9 +9731,9 @@ paths:
                                       properties:
                                         sync_committee_bits:
                                           description: Aggregation bits of sync
+                                          example: '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'
                                           type: string
                                           format: hex
-                                          example: '0x01'
                                           pattern: '^0x[a-fA-F0-9]{2,}$'
                                         sync_committee_signature:
                                           type: string
@@ -11768,9 +11768,9 @@ components:
                           properties:
                             sync_committee_bits:
                               description: Aggregation bits of sync
+                              example: '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'
                               type: string
                               format: hex
-                              example: '0x01'
                               pattern: '^0x[a-fA-F0-9]{2,}$'
                             sync_committee_signature:
                               type: string
@@ -12634,9 +12634,9 @@ components:
                           properties:
                             sync_committee_bits:
                               description: Aggregation bits of sync
+                              example: '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'
                               type: string
                               format: hex
-                              example: '0x01'
                               pattern: '^0x[a-fA-F0-9]{2,}$'
                             sync_committee_signature:
                               type: string
@@ -13433,9 +13433,9 @@ components:
                           properties:
                             sync_committee_bits:
                               description: Aggregation bits of sync
+                              example: '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'
                               type: string
                               format: hex
-                              example: '0x01'
                               pattern: '^0x[a-fA-F0-9]{2,}$'
                             sync_committee_signature:
                               type: string
@@ -14486,9 +14486,9 @@ components:
                           properties:
                             sync_committee_bits:
                               description: Aggregation bits of sync
+                              example: '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'
                               type: string
                               format: hex
-                              example: '0x01'
                               pattern: '^0x[a-fA-F0-9]{2,}$'
                             sync_committee_signature:
                               type: string
