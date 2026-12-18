@@ -12,7 +12,7 @@ Gloas:
           to the two parties; the builder checks the exact bytes when it
           verifies. When no value has been agreed out of band, implementations
           SHOULD default to the builder's hostname derived from its URL, see
-          [default auth data](https://github.com/ethereum/builder-specs/blob/master/specs/gloas/validator.md#default-auth-data),
+          [default auth data](https://github.com/ethereum/builder-specs/blob/main/specs/gloas/validator.md#default-auth-data),
           so proposers with no prior relationship can construct an identical
           `data` deterministically. A zero-length `data` is invalid.
         example: "0x1234567890abcdef"
