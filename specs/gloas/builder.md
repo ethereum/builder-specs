@@ -118,10 +118,10 @@ containing:
   signature fails to verify, the builder MUST return a 401 response; if the
   `auth.message.data` check fails, the builder MUST return a 400 response. The
   builder MUST also reject, with a 400 response, preferences whose
-  `auth.message.slot` has already passed, so that a replayed request cannot roll
-  preferences back to a stale value. The builder SHOULD also reject, with a 400
-  response, preferences for a slot at which `state.proposer_lookahead` has a
-  different proposer.
+  `auth.message.slot` is before the current slot, so that a replayed request
+  cannot roll preferences back to a stale value. The builder SHOULD also reject,
+  with a 400 response, preferences for a slot that `state.proposer_lookahead`
+  does not cover or at which it has a different proposer.
 
 The builder SHOULD store the preferences per proposer per `auth.message.slot`
 and MUST honor the `max_execution_payment` cap in any bid it serves for that
@@ -271,12 +271,12 @@ documented in the [Gloas consensus specs][gloas-builder-specs].
 [constructing-builder-request-auth]: ./validator.md#constructing-the-builderrequestauth
 [default-auth-data]: ./validator.md#default-auth-data
 [get-execution-payload-bid-api]: ./../../apis/builder/execution_payload_bid.yaml
-[get-shuffling-dependent-root]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/fork-choice.md#modified-get_shuffling_dependent_root
-[gloas-builder-specs]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/builder.md
-[gloas-consensus-specs]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas
-[proposer-preferences]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/p2p-interface.md#new-proposerpreferences
-[proposer-preferences-topic]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/p2p-interface.md#new-proposer_preferences
-[signed-execution-payload-bid]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/beacon-chain.md#signedexecutionpayloadbid
-[signed-execution-payload-envelope]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/beacon-chain.md#signedexecutionpayloadenvelope
+[get-shuffling-dependent-root]: https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/fork-choice.md#modified-get_shuffling_dependent_root
+[gloas-builder-specs]: https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/builder.md
+[gloas-consensus-specs]: https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas
+[proposer-preferences]: https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/p2p-interface.md#new-proposerpreferences
+[proposer-preferences-topic]: https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/p2p-interface.md#new-proposer_preferences
+[signed-execution-payload-bid]: https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/beacon-chain.md#signedexecutionpayloadbid
+[signed-execution-payload-envelope]: https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/beacon-chain.md#signedexecutionpayloadenvelope
 [signed-request-auth]: ./validator.md#signedbuilderrequestauth
 [submit-builder-preferences-api]: ./../../apis/builder/builder_preferences.yaml
