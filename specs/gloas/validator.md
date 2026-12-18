@@ -88,8 +88,8 @@ the bid request arrives.
 
 The validator constructs a `BuilderPreferences` with:
 
-- `max_execution_payment`: The maximum execution layer payment counted when
-  this builder's bid is valued. See
+- `max_execution_payment`: The maximum execution layer payment counted when this
+  builder's bid is valued. See
   [`max_execution_payment`](#max_execution_payment).
 
 The validator then constructs a `BuilderPreferencesRequest` with the
@@ -330,20 +330,20 @@ block on top of a beacon `state` must take the following actions:
    [`SignedExecutionPayloadEnvelope`][signed-execution-payload-envelope] and
    broadcasts it to the PTC committee.
 
-[can-builder-cover-bid]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/beacon-chain.md#new-can_builder_cover_bid
-[get-blob-parameters]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/fulu/beacon-chain.md#new-get_blob_parameters
+[can-builder-cover-bid]: https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/beacon-chain.md#new-can_builder_cover_bid
+[get-blob-parameters]: https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/fulu/beacon-chain.md#new-get_blob_parameters
 [get-execution-payload-bid-api]: ./../../apis/builder/execution_payload_bid.yaml
-[get-shuffling-dependent-root]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/fork-choice.md#modified-get_shuffling_dependent_root
-[gloas-consensus-specs]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas
-[gloas-validator-specs]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/validator.md#block-and-sidecar-proposal
-[is-active-builder]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/beacon-chain.md#new-is_active_builder
-[is-gas-limit-target-compatible]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/p2p-interface.md#new-is_gas_limit_target_compatible
-[payload-builder-version]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/beacon-chain.md#builder-versions
-[proposer-preferences]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/p2p-interface.md#new-proposerpreferences
-[proposer-preferences-topic]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/p2p-interface.md#new-proposer_preferences
+[get-shuffling-dependent-root]: https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/fork-choice.md#modified-get_shuffling_dependent_root
+[gloas-consensus-specs]: https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas
+[gloas-validator-specs]: https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/validator.md#block-and-sidecar-proposal
+[is-active-builder]: https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/beacon-chain.md#new-is_active_builder
+[is-gas-limit-target-compatible]: https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/p2p-interface.md#new-is_gas_limit_target_compatible
+[payload-builder-version]: https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/beacon-chain.md#builder-versions
+[proposer-preferences]: https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/p2p-interface.md#new-proposerpreferences
+[proposer-preferences-topic]: https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/p2p-interface.md#new-proposer_preferences
 [rfc-5952]: https://www.rfc-editor.org/rfc/rfc5952
-[signed-execution-payload-bid]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/beacon-chain.md#signedexecutionpayloadbid
-[signed-execution-payload-envelope]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/beacon-chain.md#signedexecutionpayloadenvelope
+[signed-execution-payload-bid]: https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/beacon-chain.md#signedexecutionpayloadbid
+[signed-execution-payload-envelope]: https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/beacon-chain.md#signedexecutionpayloadenvelope
 [submit-builder-preferences-api]: ./../../apis/builder/builder_preferences.yaml
 [submit-signed-beacon-block]: ./../../apis/builder/beacon_blocks.yaml
-[verify-execution-payload-bid-signature]: https://github.com/ethereum/consensus-specs/blob/v1.7.0-beta.4/specs/gloas/beacon-chain.md#new-verify_execution_payload_bid_signature
+[verify-execution-payload-bid-signature]: https://github.com/ethereum/consensus-specs/blob/v1.7.0/specs/gloas/beacon-chain.md#new-verify_execution_payload_bid_signature
