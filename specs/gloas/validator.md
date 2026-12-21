@@ -148,8 +148,9 @@ fork-versioned, so the `Eth-Consensus-Version` header is required. Proposer
 duties are known an epoch in advance, so the validator can sign the
 `SignedBuilderRequestAuth` ahead of time, off the proposal hot path.
 
-Honest proposers give builders a duration of `BUILDER_PROPOSAL_DELAY_TOLERANCE`
-to provide a `SignedExecutionPayloadBid`.
+Honest proposers SHOULD set `X-Timeout-Ms` to `BUILDER_PROPOSAL_DELAY_TOLERANCE`
+on each bid request, giving builders that long, measured from
+`Date-Milliseconds`, to provide a `SignedExecutionPayloadBid`.
 
 ### Constructing the `BuilderRequestAuth`
 
