@@ -149,8 +149,8 @@ duties are known an epoch in advance, so the validator can sign the
 `SignedBuilderRequestAuth` ahead of time, off the proposal hot path.
 
 Honest proposers SHOULD set `X-Timeout-Ms` to `BUILDER_PROPOSAL_DELAY_TOLERANCE`
-on each bid request, giving builders that long, measured from
-`Date-Milliseconds`, to provide a `SignedExecutionPayloadBid`.
+on each bid request, giving builders until `Date-Milliseconds` plus
+`BUILDER_PROPOSAL_DELAY_TOLERANCE` to provide a `SignedExecutionPayloadBid`.
 
 ### Constructing the `BuilderRequestAuth`
 
