@@ -86,7 +86,7 @@ post:
       schema:
         type: integer
         format: int64
-        example: 10000
+        example: 500
     - in: header
       schema:
         $ref: "../../builder-oapi.yaml#/components/schemas/ConsensusVersion"
